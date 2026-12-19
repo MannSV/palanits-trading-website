@@ -1,0 +1,21 @@
+{
+  "name": "palanits-trading-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Company website for Palanits Trading: static pages built from partials, served by a small dependency-free Node server with a secure enquiry endpoint.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server/server.mjs",
+    "dev": "node scripts/build.mjs && node --env-file-if-exists=.env server/server.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node scripts/build.mjs && node tests/e2e/site-audit.mjs",
+    "check": "npm run test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0"
+  }
+}

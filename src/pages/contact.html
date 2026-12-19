@@ -1,0 +1,133 @@
+<!-- page
+{
+  "title": "Contact Us",
+  "description": "Contact Palanits Trading with a trade enquiry. Tell us the product, quantity and destination, and whether you want to buy from us or supply to us.",
+  "path": "/contact",
+  "output": "contact.html",
+  "nav": "contact",
+  "scripts": ["enquiry"]
+}
+-->
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Contact</span></li></ol></nav>
+          <p class="eyebrow">Contact</p>
+          <h1 id="page-title">Send a trade enquiry</h1>
+          <p>Tell us what you need, or what you can supply. We reply to every genuine business enquiry by email.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Enquiry form and contact information">
+        <div class="container form-layout">
+          <div class="form-card">
+            <div class="notice" id="form-unavailable" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8h.01M11 12h1v5h1M12 21a9 9 0 100-18 9 9 0 000 18z"/></svg>
+              <p><strong>Online enquiries are not active yet.</strong> The form below cannot send messages at the moment. Please check back soon.</p>
+            </div>
+
+            <div id="form-status" class="form-status" aria-live="polite"></div>
+
+            <form id="enquiry-form" action="/api/enquiry" method="post" novalidate data-form-status="unavailable">
+              <fieldset>
+                <legend class="visually-hidden">Enquiry details</legend>
+                <p class="small text-soft">Fields marked <span class="field__required" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="name">Full name <span class="field__required" aria-hidden="true">*</span></label>
+                    <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" aria-describedby="name-error">
+                    <p class="field__error" id="name-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="company">Company <span class="field__required" aria-hidden="true">*</span></label>
+                    <input id="company" name="company" type="text" autocomplete="organization" required minlength="2" maxlength="150" aria-describedby="company-error">
+                    <p class="field__error" id="company-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="email">Business email <span class="field__required" aria-hidden="true">*</span></label>
+                    <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" spellcheck="false" aria-describedby="email-error">
+                    <p class="field__error" id="email-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="phone">Phone <span class="field__optional">(optional)</span></label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" inputmode="tel" aria-describedby="phone-hint phone-error">
+                    <p class="field__hint" id="phone-hint">Include the country code, for example +91.</p>
+                    <p class="field__error" id="phone-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="country">Country <span class="field__required" aria-hidden="true">*</span></label>
+                    <input id="country" name="country" type="text" autocomplete="country-name" required minlength="2" maxlength="80" aria-describedby="country-error">
+                    <p class="field__error" id="country-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="enquiryType">Enquiry type <span class="field__required" aria-hidden="true">*</span></label>
+                    <select id="enquiryType" name="enquiryType" required aria-describedby="enquiryType-error">
+                      <option value="">Choose one</option>
+                      <option value="buy">I want to buy from Palanits Trading</option>
+                      <option value="supply">I want to supply to Palanits Trading</option>
+                      <option value="sourcing">Sourcing or procurement request</option>
+                      <option value="other">Other business enquiry</option>
+                    </select>
+                    <p class="field__error" id="enquiryType-error"></p>
+                  </div>
+                  <div class="field field--full">
+                    <label for="category">Product category <span class="field__optional">(optional)</span></label>
+                    <select id="category" name="category" aria-describedby="category-error">
+                      <option value="">Not sure / several categories</option>
+                      <option value="pharmaceutical">Pharmaceutical &amp; medicinal products</option>
+                      <option value="healthcare">Healthcare products</option>
+                      <option value="otc">OTC healthcare products</option>
+                      <option value="medical-devices">Medical devices</option>
+                      <option value="dental">Dental care products</option>
+                      <option value="nutrition">Nutrition &amp; nutritional products</option>
+                      <option value="personal-care">Personal care products</option>
+                      <option value="haircare">Haircare products</option>
+                      <option value="cosmetics">Cosmetics &amp; beauty products</option>
+                      <option value="fragrances">Fragrances &amp; perfumes</option>
+                      <option value="fmcg">FMCG products</option>
+                    </select>
+                    <p class="field__error" id="category-error"></p>
+                  </div>
+                  <div class="field field--full">
+                    <label for="message">Your requirement <span class="field__required" aria-hidden="true">*</span></label>
+                    <p class="field__hint" id="message-hint">Include product names or specifications, quantities, destination and timeline. Please do not include payment details or personal health information.</p>
+                    <textarea id="message" name="message" required minlength="20" maxlength="3000" rows="7" aria-describedby="message-hint message-error message-count"></textarea>
+                    <p class="field__count" id="message-count" aria-live="off"></p>
+                    <p class="field__error" id="message-error"></p>
+                  </div>
+                  <div class="field field--full hp-field" aria-hidden="true">
+                    <label for="website">Leave this field empty</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                  </div>
+                  <input type="hidden" name="token" value="">
+                  <div class="field field--full">
+                    <div class="checkbox">
+                      <input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error">
+                      <label for="consent">I have read the <a href="/privacy">privacy notice</a> and agree that Palanits Trading may use these details to respond to my enquiry. <span class="field__required" aria-hidden="true">*</span></label>
+                    </div>
+                    <p class="field__error" id="consent-error"></p>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="button" type="submit">Send enquiry</button>
+                  <p>We only use your details to reply to this enquiry.</p>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+
+          <aside class="side-panel" aria-label="Contact information">
+            <div class="card">
+              <h2 class="h4">Contact information</h2>
+              {{{contactList}}}
+            </div>
+            <div class="card">
+              <h2 class="h4">What happens next</h2>
+              <ol class="mb-0">
+                <li>We review your enquiry and check the product and market details.</li>
+                <li>If we need more information, we ask by email.</li>
+                <li>Where we can help, we send a written quotation.</li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </section>

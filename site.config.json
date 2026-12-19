@@ -1,0 +1,19 @@
+{
+  "_comment": "Business details rendered into the site at build time. Leave a value empty (\"\") to hide it. Only enter verified, current information. Rebuild after editing (npm run build).",
+  "name": "Palanits Trading",
+  "legalName": "PALANITS TRADING",
+  "structure": "Partnership firm",
+  "region": "Gujarat, India",
+  "contact": {
+    "email": "",
+    "phone": "",
+    "phoneDisplay": "",
+    "addressLines": [],
+    "businessHours": ""
+  },
+  "registrations": {
+    "gstin": "",
+    "iec": ""
+  },
+  "privacyLastUpdated": "2026-12-19"
+}
