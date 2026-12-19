@@ -12,6 +12,16 @@ Mark each **Result** as `PASS`, `FAIL` or `N/A`, and add notes, screenshots or d
 | S1 | Locally: `npm install`, `cp .env.example .env`, set `ENQUIRY_DELIVERY=log`, `npm run dev`. On a deployed site: confirm the environment variables in DEPLOYMENT.md §2 are set. | Terminal shows "Palanits Trading site on http://127.0.0.1:3000 (enquiry delivery: log)" or the live URL loads | | |
 | S2 | Test devices/browsers: desktop Chrome, Firefox, Safari or Edge; an Android phone (Chrome); an iPhone (Safari) | Record what you used in Notes | | |
 
+## 0b. GitHub Pages preview (optional)
+
+| ID | Step | Expected result | Result | Notes |
+|---|---|---|---|---|
+| G1 | Open https://mannsv.github.io/palanits-trading-website/ | Home page loads with fonts, colours and the logo. No unstyled page. | | |
+| G2 | Click through the header and footer links, then the logo | Every link stays inside `/palanits-trading-website/…` and opens the right page. The logo returns home. | | |
+| G3 | Open https://mannsv.github.io/palanits-trading-website/nope | Custom "We couldn't find that page" page | | |
+| G4 | Open the Contact page | "Online enquiries are not active yet" notice. The form is disabled (expected on the preview). | | |
+| G5 | View page source | Contains `<meta name="robots" content="noindex">` | | |
+
 ## 1. Every page loads (desktop, about 1280px wide)
 
 | ID | Step | Expected result | Result | Notes |

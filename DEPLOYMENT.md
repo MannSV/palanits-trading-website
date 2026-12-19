@@ -16,6 +16,18 @@ npm start
 
 `npm run build` needs no dev dependencies. Run it with `SITE_URL` set so canonical URLs and `sitemap.xml` are generated.
 
+### Preview on GitHub Pages (not the production setup)
+
+`.github/workflows/pages.yml` builds the site with `BASE_PATH=/palanits-trading-website` and `NOINDEX=true`, then
+publishes `dist/` to GitHub Pages on every push to `main`. It is a static preview only:
+
+- the enquiry form is disabled and says so (there is no server to receive it);
+- the response headers in §4 are **not** applied, because GitHub Pages sets its own headers;
+- every page carries `<meta name="robots" content="noindex">`, so the unfinished site stays out of search results.
+
+To turn it on once: repository **Settings → Pages → Build and deployment → Source: GitHub Actions**, then re-run
+the workflow from the **Actions** tab (or push to `main`). To turn it off, set Source to "None" or delete the workflow.
+
 ## 2. Environment variables
 
 Set these in the hosting provider's dashboard. Never commit real values. `.env.example` lists the names only.

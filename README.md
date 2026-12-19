@@ -28,7 +28,7 @@ Open http://127.0.0.1:3000.
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Builds `src/` into `dist/` (set `SITE_URL` to add canonical URLs and `sitemap.xml`) |
+| `npm run build` | Builds `src/` into `dist/` (set `SITE_URL` to add canonical URLs and `sitemap.xml`; `BASE_PATH` to serve from a sub-folder; `NOINDEX=true` for previews) |
 | `npm start` | Serves `dist/` (production entry point; run `npm run build` first) |
 | `npm run dev` | Build, then start with variables from `.env` |
 | `npm test` | Unit and server tests (needs a built `dist/`) |
@@ -36,6 +36,13 @@ Open http://127.0.0.1:3000.
 | `node scripts/generate-images.mjs` | Regenerate favicon, app icons and the social image after a logo change |
 
 The browser audit and image script need Playwright with Chromium. With a global install, prefix the command with `NODE_PATH="$(npm root -g)"`.
+
+## Online preview (GitHub Pages)
+
+Every push to `main` publishes a static preview through `.github/workflows/pages.yml` to
+https://mannsv.github.io/palanits-trading-website/ . The preview has no server: the enquiry form shows
+"not active yet", security headers are not sent, and pages are marked `noindex`. One-time setup:
+repository **Settings → Pages → Source: GitHub Actions**. The real launch uses the Node server (`DEPLOYMENT.md`).
 
 ## Project layout
 

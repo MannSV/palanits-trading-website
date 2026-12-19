@@ -89,6 +89,7 @@ Issues found and fixed during checks: the `hidden` attribute was overridden by `
 - Food & beverage and household categories are shown as "under consideration", matching the brief's "optional expansion" status.
 - HSTS without `includeSubDomains` by default (subdomain HTTPS status unknown).
 - Source is kept in the GitHub repository `MannSV/palanits-trading-website` (default branch `main`).
+- **Online preview:** GitHub Pages via `.github/workflows/pages.yml` at https://mannsv.github.io/palanits-trading-website/ . The build gained optional `BASE_PATH` (sub-folder hosting) and `NOINDEX` (preview) settings. The preview is static: the form is disabled and the server's security headers do not apply. A local simulation of Pages hosting (sub-folder paths, extensionless URLs, 404 fallback) loaded all pages, fonts, CSS and links without errors.
 
 ### Blockers / questions for the owner
 None block the build. Before launch, the owner must supply or confirm the items in `CONTENT_CHECKLIST.md`: email, phone, address, domain, an email delivery service, privacy notice review, and confirmation of the draft process and commitment statements.
